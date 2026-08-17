@@ -1,0 +1,75 @@
+.app {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 34rem;
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.04);
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.joke {
+  margin: 0 0 2rem;
+  min-height: 4.5rem;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.joke[aria-busy='true'] {
+  color: var(--muted);
+}
+
+.joke--error {
+  color: var(--danger);
+  font-size: 1rem;
+}
+
+.refresh {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.refresh:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.refresh:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.refresh:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (prefers-color-scheme: dark) {
+  .refresh {
+    color: #18181b;
+  }
+}

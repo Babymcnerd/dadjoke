@@ -1,0 +1,17 @@
+{
+  "name": "dadjoke",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A dad joke on demand: Node API proxy + React front end",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
