@@ -21,6 +21,16 @@ Then open http://localhost:5173. That starts two processes:
 | server  | 3001 | `GET /api/joke` → fetches from icanhazdadjoke.com   |
 | client  | 5173 | Vite dev server; proxies `/api` through to the above |
 
+## Running the built app on one port
+
+```sh
+npm run build   # vite build -> client/dist
+npm start       # Express serves client/dist and /api/joke together
+```
+
+`BASE_PATH` sets the prefix the app is served under, at build time and at run
+time both (it defaults to `/`). `PORT` sets the port, defaulting to 3001.
+
 ## Tests
 
 ```sh

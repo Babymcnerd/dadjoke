@@ -14,7 +14,9 @@ export default function App() {
     setError(null);
 
     try {
-      const response = await fetch('/api/joke');
+      // BASE_URL comes from vite's `base` and always ends in a slash, so this
+      // stays inside the project prefix instead of hitting the server root.
+      const response = await fetch(`${import.meta.env.BASE_URL}api/joke`);
       // The body is not JSON if the API server is down and something else
       // answers, so treat an unparseable body the same as a failure.
       const body = await response.json().catch(() => null);
